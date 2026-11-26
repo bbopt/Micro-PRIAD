@@ -11,7 +11,9 @@ function print_single_MC_info_return(info, param)
     end
     formatedInfo = join(info, " ")
     dir = @__DIR__
-    if param == ""
+    if param == "CONSOLE"
+        println("SMCI $formatedInfo")
+    elseif param == ""
         splitDir = split(dir, "/") 
         newSplitDir = Vector{SubString}(undef, length(splitDir) - 1)
         for i in 1:(length(splitDir) - 1)
@@ -38,7 +40,9 @@ end
 function print_single_MC_info_return_for_subSampling(info, param)
     formatedInfo = "$(info[1]) $(info[4] - 500) $(info[5] - 500)"
     dir = @__DIR__
-    if param == ""
+    if param == "CONSOLE"
+        println("SMCI $formatedInfo")
+    elseif param == ""
         splitDir = split(dir, "/") 
         newSplitDir = Vector{SubString}(undef, length(splitDir) - 1)
         for i in 1:(length(splitDir) - 1)

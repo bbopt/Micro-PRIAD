@@ -365,6 +365,8 @@ function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Fl
 
     for i in 1:28
         if failureList[i].DegradationProbability == Inf64
+        elseif failureList[i].DegradationProbability > 0.5
+            FFC[6] += C1_2_3_4_6_7_8_9multiplier^0.5 * (failureList[i].DegradationProbability)^0.25 * 1000 # added to avoid the case where the failure probability is too high (not realistic case)
         elseif failureList[i].DegradationProbability > 0.1
             FFC[6] += C1_2_3_4_6_7_8_9multiplier^0.5 * (failureList[i].DegradationProbability)^0.25 * 72.8
         elseif failureList[i].DegradationProbability > 0.05
@@ -411,3 +413,13 @@ function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Fl
 end
 
 GC.gc()
+
+
+expectedOutput = "1.0 9.677484448184891e7 -139.1111111111109 -214.0000000000002 189.2098832620489 353.3228016557553 236.4837418912764 80.8352545241803 370.97579692795557 161.16992582972546 143.4715928610143"
+        receivedOutput = MicroPRIAD([3 for i in 1:28], N=3, seed=0, single_MC_info_return=print_single_MC_info_return, AnyParamForSingle_MC_Info_ReturnFunction="test.txt")
+        if receivedOutput == expectedOutput
+            println("The test of the blackbox function gave the expected output, it seems that everything is working fine, you can now run your own simulation with the arguments you want!")
+        else
+            println("The test of the blackbox function did not give the expected output, please report this issue to us with the output you got and the version of Julia you are using")
+            println("\nThe expected output is \n\"$expectedOutput\"\n and your output is \n\"$receivedOutput\"")
+        end

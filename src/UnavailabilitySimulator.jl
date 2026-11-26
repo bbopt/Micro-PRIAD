@@ -149,12 +149,17 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
     costByFailure = 50000 
 
     single_MC_info::Vector{Float64} = [0.0, 0.0, 0.0, 0.0, 0.0] # [f C6 C7 C8 C9] <==> S MC I
+    single_MC_info1::Vector{Float64} = zeros(nbEval) # f[]  ==> S MC I
+    single_MC_info2::Vector{Float64} = zeros(nbEval) # C6[] ==> S MC I
+    single_MC_info3::Vector{Float64} = zeros(nbEval) # C7[] ==> S MC I
 
     if (nbEval == 0)
         return vcat(FFC, timer, clk, costDivider2)
     end
 
     for eval in 1:nbEval
+        maintenanceTime::Float64 = 0.0
+        nbFailure::Int64 = 0
         unavailIntervalsForMaintenances = [[] for i in 1:nbEquipments]
         unavailIntervalsForFailures = [[] for i in 1:nbEquipments]
         e = 0
@@ -170,12 +175,14 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
                     I = Interval(first, first + requiredTime[1]/nbHoursInAYear)
                     push!(unavailIntervalsForMaintenances[e], I)
                     whenCombinedMaintenaces -= 1
-                    totMaintenanceTime += requiredTime[1]
+                    #totMaintenanceTime += requiredTime[1]
+                    maintenanceTime += requiredTime[1]
                 else
                     I = Interval(first, first + sum(requiredTime)/nbHoursInAYear)
                     push!(unavailIntervalsForMaintenances[e], I)
                     whenCombinedMaintenaces = relativPeriodicity
-                    totMaintenanceTime += sum(requiredTime)
+                    #totMaintenanceTime += sum(requiredTime)
+                    maintenanceTime += sum(requiredTime)
                 end
                 nbRemaningMaintenancesIn40Years = floor(Int, (40 - first)/minTime)
                 for i in 1:nbRemaningMaintenancesIn40Years
@@ -185,16 +192,20 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
                         I = Interval(first, first + requiredTime[1]/nbHoursInAYear)
                         push!(unavailIntervalsForMaintenances[e], I)
                         whenCombinedMaintenaces -= 1
-                        totMaintenanceTime += requiredTime[1]
+                        #totMaintenanceTime += requiredTime[1]
+                        maintenanceTime += requiredTime[1]
                     else
                         I = Interval(first, first + sum(requiredTime)/nbHoursInAYear)
                         push!(unavailIntervalsForMaintenances[e], I)
                         whenCombinedMaintenaces = relativPeriodicity
-                        totMaintenanceTime += sum(requiredTime)
+                        #totMaintenanceTime += sum(requiredTime)
+                        maintenanceTime += sum(requiredTime)
                     end
                 end 
             end
         end
+        totMaintenanceTime += maintenanceTime
+        single_MC_info1[eval] += maintenanceTime * employeeSalary * nbEmployeeNeeded # S MC I
         e = 0
         for s in 1:nbStation
             for equip in stations[s].Equipments
@@ -206,12 +217,14 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
                             frt = GetFailureRequiredTime(f, PG)
                             ###### C7 #######
                             C7 = frt/nbEquipments * 12.6 * C1_2_3_4_6_7_8_9multiplier^0.121
-                            single_MC_info[3] += C7 # S MC I
+                            # single_MC_info[3] += C7  # S MC I
+                            single_MC_info3[eval] += C7 # S MC I
                             FFC[9] += C7
                             #################
                             I = Interval(first, first + frt/nbHoursInAYear)
                             push!(unavailIntervalsForFailures[e], I)
-                            totFailure += 1
+                            # totFailure += 1
+                            nbFailure += 1
                         end
                     end
                 end
@@ -219,18 +232,24 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
         end
         ui = realUnavailabilityVector(unavailIntervalsForMaintenances, unavailIntervalsForFailures)
         push!(allui, ui)
+        totFailure += nbFailure
+        single_MC_info1[eval] += nbFailure * costByFailure # S MC I
     end
+
     ######## C6 ########
     C6 = 0.0
+    index = 1
     for ui in allui
         for i in ui
             for elem in i
                 C6 += (elem.ub - elem.lb)
+                single_MC_info2[index] += (elem.ub - elem.lb) * nbHoursInAYear/nbEquipments * 6.2 * C1_2_3_4_6_7_8_9multiplier^0.138  # S MC I
             end
         end
+        index += 1
     end
     FFC[8] += nbHoursInAYear * C6/nbEquipments * 6.2 * C1_2_3_4_6_7_8_9multiplier^0.138
-    single_MC_info[2] = nbHoursInAYear * C6/nbEquipments * 6.2 * C1_2_3_4_6_7_8_9multiplier^0.138   # S MC I
+    # single_MC_info[2] = nbHoursInAYear * C6/nbEquipments * 6.2 * C1_2_3_4_6_7_8_9multiplier^0.138   # S MC I
     ####################
 
     ########## conditional intermediate return ############
@@ -272,10 +291,11 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
     costDivider2 += length(hoursVec)
 
     FFC[2] += maintenanceCost + failureCost 
-    single_MC_info[1] += maintenanceCost + failureCost                                   # S MC I
+    #single_MC_info[1] += maintenanceCost + failureCost                                   # S MC I
 
+    index = 1
     for a in hoursVec
-        single_MC_info[1] = 0.0
+        single_MC_info[1] = single_MC_info1[index]                                  # S MC I
         single_MC_info[4] = 0.0
         single_MC_info[5] = 0.0
         for s in 1:nbStation
@@ -289,6 +309,8 @@ function splitUnavailSimulator(nbEval::Int64, nbEquipments::Int64, nbStation::In
             single_MC_info[5] += CCC[3] * C1_2_3_4_6_7_8_9multiplier^0.858                   # S MC I
         end
         timer += time() - clk
+        single_MC_info[2] = single_MC_info2[index]                                           # S MC I
+        single_MC_info[3] = single_MC_info3[index]                                           # S MC I
         single_MC_info_return(single_MC_info, AnyParamForSingle_MC_Info_ReturnFunction)      # S MC I
         clk = time()
     end
