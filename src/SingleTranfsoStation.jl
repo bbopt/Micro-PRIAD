@@ -1,5 +1,3 @@
-using Distributions
-
 import Base.isless
 
 struct Indisponibilite
@@ -29,7 +27,6 @@ function picopriad_plages(x::Vector{Vector{Float64}}; nb_tirages::Int=1, seed::U
     # Constantes
     μ = 1.0                                     # Normale réparation
     σ = 0.5                                     # Normale réparation
-    k = 2                                       # Weibull défaillance
     H = 40*12                                   # Horizon temporel en mois
 
     I = 3                                       # Nombre d'équipements
@@ -65,7 +62,8 @@ function picopriad_plages(x::Vector{Vector{Float64}}; nb_tirages::Int=1, seed::U
         stack = Indisponibilite[]
         for i in 1:I
             for j in 1:nb_meca[i]
-                next_indispo = Indisponibilite(i, j, x[i][j], rand(rng, Weibull(k, λ[i][j])), 0.0)
+                weibull_sample = λ[i][j]*sqrt(log(1/(1-rand(rng)))) # Weibull draw avec k=2
+                next_indispo = Indisponibilite(i, j, x[i][j], weibull_sample, 0.0)
                 (next_indispo < H) && push!(stack, next_indispo)
             end
         end
@@ -86,13 +84,14 @@ function picopriad_plages(x::Vector{Vector{Float64}}; nb_tirages::Int=1, seed::U
                         push!(plage[indispo.eq_index], [moment_maint, Float64(indispo.mec_index), fin])
                         cout_maintenance_reel[fleche] += cout_maint[indispo.eq_index][indispo.mec_index]
                     else
-                        repair_time = rand(rng, LogNormal(μ, σ))
+                        repair_time = exp(μ + σ * sqrt(-2 * log(rand(rng))) * cos(2 * pi * rand(rng))) #Lognormal draw
                         fin = min(moment_fail + repair_time, H)
                         (!isempty(plage[indispo.eq_index]) && plage[indispo.eq_index][end][3] > moment_fail) && (plage[indispo.eq_index][end][3] = moment_fail)
                         push!(plage[indispo.eq_index], [moment_fail, -1*Float64(indispo.mec_index), fin])
                         cout_reparation[fleche] += cout_rep[indispo.eq_index][indispo.mec_index]
                     end
-                    push!(stack, Indisponibilite(indispo.eq_index, indispo.mec_index, x[indispo.eq_index][indispo.mec_index], rand(rng, Weibull(k, λ[indispo.eq_index][indispo.mec_index])), fin))
+                    weibull_sample = λ[indispo.eq_index][indispo.mec_index]*sqrt(log(1/(1-rand(rng)))) # Weibull draw avec k=2
+                    push!(stack, Indisponibilite(indispo.eq_index, indispo.mec_index, x[indispo.eq_index][indispo.mec_index], weibull_sample, fin))
                 end
             end
         end
