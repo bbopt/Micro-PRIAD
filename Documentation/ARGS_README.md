@@ -74,7 +74,7 @@ The different arguments that Micro-PRIAD can take as input can also be provided 
   - `print_single_MC_info_return`: Prints the values of $f, c_6, c_7, c_8,$ and $c_9$ to a `.txt` file at each MC trial. Requires `eta` to be set to `1`, and cannot be used alongside a subsampling algorithm.
   - `print_single_MC_info_return_for_subSampling`: Prints the values of $f, c_8,$ and $c_9$ (stage-two outputs) to a `.txt` file at each MC trial.
 
-- **`AnyParamForSingle_MC_Info_ReturnFunction`**: A string parameter passed directly to the selected `single_MC_info_return` Julia function to specify the directory path and/or filename of the logging `.txt` file. If left empty, defaults to `MICRO_PRIAD_HOME/src/single_MC_info_log.txt`.
+- **`AnyParamForSingle_MC_Info_ReturnFunction`**: A string parameter passed directly to the selected `single_MC_info_return` Julia function to specify the directory path and/or filename of the logging `.txt` file. If left empty, defaults to `MICRO_PRIAD_HOME/src/single_MC_info_log.txt`. If this parameter is specified to `CONSOLE`, the logging is done direcly in the terminal as a print with the prefix : `SMCI`.
   - *Default value:* `""`
 
 - **`fidelity`**: A real number bounded between `0.0` and `1.0` (with a resolution of `0.0001` at default `N = 10000`) controlling the fidelity level at which the final output is returned. The mapping to MC trials is linear: each increment of `0.0001` adds 1 MC trial, up to `10000` trials at `1.0` (when `N` is unchanged).
