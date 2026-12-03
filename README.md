@@ -1,5 +1,9 @@
 # Micro-PRIAD v1.0 (August 2026)
 Micro-PRIAD is a stochastic blackbox collection of ten problems that implements the intermediate return and allows for sub-sampling of th MC draws within an evaluation. It simulates an electrical grid to evaluate the cost of a given maintenance strategy. The goal is to minimize the cost by finding an optimal feasible strategy.
+
+A minimal documentation of the blackbox is done here, but to have full documentation go see the [technical report](https://www.gerad.ca/fr/papers/G-2026-45) at https://www.gerad.ca/fr/papers/G-2026-45. 
+
+> [BibTeX reference](./Documentation/G-2026-45.bib)
 ## Download
 To download the **Micro-PRIAD** blackbox you must have Julia 1.12 version installed on your computer. Skip the section **downloading Julia** if you already have Julia 1.12 or a newer version on your computer.
 > Note : commands below work on Linux and macOS.
