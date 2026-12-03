@@ -21,7 +21,6 @@ function print_single_MC_info_return(info, param)
         end
         newDir = join(newSplitDir, "/")
         io = open("$newDir/single_MC_info_log.txt", "a")
-        formatedInfo
         write(io, "$formatedInfo\n")
         close(io)
     else
@@ -50,7 +49,6 @@ function print_single_MC_info_return_for_subSampling(info, param)
         end
         newDir = join(newSplitDir, "/")
         io = open("$newDir/single_MC_info_log.txt", "a")
-        formatedInfo
         write(io, "$formatedInfo\n")
         close(io)
     else

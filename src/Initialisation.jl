@@ -10,14 +10,13 @@ function periodicityCalculator(x)
 end
 
 #=
-The "itVecGenerator" function take a seed ("seed") and a vector size ("n") and return a vector created by random permutation of the element of the vector [1, 2, 3,...,n]
+The "itVecGenerator" function take a random number generator ("rng") and a vector size ("n") and return a vector created by random permutation of the element of the vector [1, 2, 3,...,n]
 =#
-function itVecGenerator(n, seed)
-    Random.seed!(seed)
+function itVecGenerator(n, rng::MersenneTwister)
     it = [-1 for i in 1:n]
     i = 1
     while i <= (n)
-        k = Int(rand(1:n))
+        k = Int(rand(rng, 1:n))
         if (k ∉ it)
             it[i] = k
             i += 1;
@@ -42,12 +41,10 @@ function stationDistribution(n, N)
 end
 
 #=
-The "ClientsInitialisation" function take the "nbVec" that is simply the output of the function "nbParam" and the initialization seed ("seedInit") and generate the list of clients coresponding to the parameters.
+The "ClientsInitialisation" function take the "nbVec" that is simply the output of the function "nbParam" and the random number generator ("rng") and generate the list of clients coresponding to the parameters.
 The output "Clients" is a vector of client ordered like so : [[BigEntrepriseVector], [SmallEntrepriseVector], [HospitalVector], [ResidentialClientVector]]
 =#
-function ClientsInitialisation(nbVec::Vector{Int64}, seedInit)
-    Random.seed!(seedInit)
-
+function ClientsInitialisation(nbVec::Vector{Int64}, rng::MersenneTwister)
     nbResidence = nbVec[1]
     nbBigEnterprise = nbVec[2]
     nbSmallEntreprises = nbVec[3]
@@ -57,19 +54,19 @@ function ClientsInitialisation(nbVec::Vector{Int64}, seedInit)
     Clients = Vector{Client}(undef, nbClient)
     for i in 1:nbClient
         if nbBigEnterprise != 0
-            annualConsumption = 50 + 100 * rand() + 1000 * (rand())^2 + 10000 * (rand())^4 + 100000 * (rand())^14
+            annualConsumption = 50 + 100 * rand(rng) + 1000 * (rand(rng))^2 + 10000 * (rand(rng))^4 + 100000 * (rand(rng))^14
             Clients[i] = Client(annualConsumption, false, false)
             nbBigEnterprise -= 1
         elseif nbSmallEntreprises != 0
-            annualConsumption = 5 + 45 * (rand())^(2/3)
+            annualConsumption = 5 + 45 * (rand(rng))^(2/3)
             Clients[i] = Client(annualConsumption, false, false)
             nbSmallEntreprises -= 1
         elseif nbHospitals != 0
-            annualConsumption = (50 + 2.3 * nbResidence * (10/31) +  2.3 * nbResidence * (20/31) * rand())/nbHospitals
+            annualConsumption = (50 + 2.3 * nbResidence * (10/31) +  2.3 * nbResidence * (20/31) * rand(rng))/nbHospitals
             Clients[i] = Client(annualConsumption, true, false)
             nbHospitals -= 1
         else
-            annualConsumption = 5 + 30 * (1 - rand()) + 110 * (rand())^7
+            annualConsumption = 5 + 30 * (1 - rand(rng)) + 110 * (rand(rng))^7
             Clients[i] = Client(annualConsumption, false, true)
         end
     end
@@ -241,8 +238,8 @@ The "requiredTimeForMaintenances" argumnt allow the function to call the functio
 function EquipmentInitialisation(T, nbVec, requiredTimeForMaintenances)
 ############# Initialisation des paramètres #############
     seedInit = nbVec[19]
-    Clients = ClientsInitialisation(nbVec, seedInit)
-    Random.seed!(seedInit)
+    rng = MersenneTwister(seedInit)
+    Clients = ClientsInitialisation(nbVec, rng)
 
     nbResidence = nbVec[1]
     nbBigEnterprise = nbVec[2]
@@ -276,7 +273,7 @@ function EquipmentInitialisation(T, nbVec, requiredTimeForMaintenances)
 
     equipments = EquipmentList(T, nbVec, requiredTimeForMaintenances)
 
-    it = itVecGenerator(nbClient, seedInit)
+    it = itVecGenerator(nbClient, rng)
 
     residentialConsumption = 0
     for client in Clients[(nbClient - nbResidence + 1):nbClient]
