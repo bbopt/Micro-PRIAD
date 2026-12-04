@@ -216,7 +216,7 @@ for 28 inputs : for 15 inputs : for 13 inputs :
     FFC[11] : C9         : is a constraint that controls the amount of undelivered energy to hospitals over 40 years
 ###########################################################################################################################
 =#
-function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Float64 = 1.0, seed::Int64 = 0, Interrupter::Function = basicInterrupter, PG::Union{Int64, Char, String} = "s", loggingTime::String = "false", loggingN::String = "false", loggingPhi::String = "false", s::Union{Int64, Float64} = -1, eta::Union{Int64, Float64} = -1, availInterrupter::Bool = true, N::Union{Int64, Float64} = -1, AnyParamForInterrupter = "", single_MC_info_return::Function = basic_single_MC_info_return, AnyParamForSingle_MC_Info_ReturnFunction = "", SubSampler::Function = basicSubSampler, AnyParamForSubSampler = "", first_s_to_one::Bool = false)                        
+function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Float64 = 1.0, seed::Union{Nothing,Int}=nothing, Interrupter::Function = basicInterrupter, PG::Union{Int64, Char, String} = "s", loggingTime::String = "false", loggingN::String = "false", loggingPhi::String = "false", s::Union{Int64, Float64} = -1, eta::Union{Int64, Float64} = -1, availInterrupter::Bool = true, N::Union{Int64, Float64} = -1, AnyParamForInterrupter = "", single_MC_info_return::Function = basic_single_MC_info_return, AnyParamForSingle_MC_Info_ReturnFunction = "", SubSampler::Function = basicSubSampler, AnyParamForSubSampler = "", first_s_to_one::Bool = false)                        
     timer = 0.0
     clk = time()
 
@@ -413,3 +413,13 @@ function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Fl
 end
 
 GC.gc()
+
+
+#expectedOutput = "1.0 9.677484448184891e7 -139.1111111111109 -214.0000000000002 189.2098832620489 353.3228016557553 236.4837418912764 80.8352545241803 370.97579692795557 161.16992582972546 143.4715928610143"
+#        receivedOutput = MicroPRIAD([3 for i in 1:28], N=3, seed=0, single_MC_info_return=print_single_MC_info_return, AnyParamForSingle_MC_Info_ReturnFunction="test.txt")
+#        if receivedOutput == expectedOutput
+#            println("The test of the blackbox function gave the expected output, it seems that everything is working fine, you can now run your own simulation with the arguments you want!")
+#        else
+#            println("The test of the blackbox function did not give the expected output, please report this issue to us with the output you got and the version of Julia you are using")
+#            println("\nThe expected output is \n\"$expectedOutput\"\n and your output is \n\"$receivedOutput\"")
+#        end
