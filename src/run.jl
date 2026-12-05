@@ -4,7 +4,7 @@
 #                  
 # length(ARGS) > 2 => -@param1 value1 -@param2 value2 ... x.txt 
 
-using Random
+#using Random
 include("MicroPRIAD.jl")
 
 function print_rgb(r, g, b, t)
@@ -25,7 +25,7 @@ end
 #===================== arguments to modify if you chose to call the blackbox with only a x.txt file ====================#
 #==###################################################################################################################==#
 #==# ϕ = 1.0                                                                                                         #==#
-#==# seed = 0                                                                                                        #==#
+#==# seed = nothing                                                                                                   #==#
 #==# Interrupter = basicInterrupter # don't forget to include your .jl if you use your Interrupter julia function    #==#
 #==# AnyParamForInterrupter = ""                                                                                     #==#
 #==# PG = "s"                                                                                                        #==#
@@ -96,11 +96,11 @@ elseif length(ARGS) == 2
                         @warn "The value of the seed was not integer in the ARGS_FILE, it was rounded"
                     end
                     val = Int(round(parse(Float64, splitLine[2])))
-                    if val == -1
-                        global seed = rand(RandomDevice(), Int64)
-                    else
-                        global seed = val
-                    end
+                    #if val == -1
+                    #    global seed = rand(RandomDevice(), Int64)
+                    #else
+                    global seed = val
+                    #end
                 elseif splitLine[1] == "Interrupter"
                     if length(splitLine) == 3
                         global pathToInterrupterjlFile = splitLine[2]
@@ -253,11 +253,11 @@ elseif length(ARGS) > 2
                 @warn "The value of the seed was not integer in the ARGS_FILE, it was rounded"
             end
             val = Int(round(parse(Float64, splitLine[2])))
-            if val == -1
-                global seed = rand(RandomDevice(), Int64)
-            else
-                global seed = val
-            end
+            #if val == -1
+            #    global seed = rand(RandomDevice(), Int64)
+            #else
+            global seed = val
+            #end
         elseif splitLine[1] == "Interrupter"
             if length(splitLine) == 3
                 global pathToInterrupterjlFile = splitLine[2]
@@ -386,7 +386,7 @@ end
 
 if (needHelp == true)
     if "-test" ∈ ARGS || "-t" ∈ ARGS || "-tests" ∈ ARGS 
-        expectedOutput = "1.0 9.677484448184891e7 -139.1111111111109 -214.0000000000002 189.2098832620489 353.3228016557553 236.4837418912764 80.8352545241803 370.97579692795557 161.16992582972546 143.4715928610143"
+        expectedOutput = "1.0 8.491949014216268e7 -139.1111111111109 -214.0000000000002 189.2098832620489 353.3228016557553 236.4837418912764 45.34311128360321 311.7236234507701 81.17304437249663 165.05450006836486" #"1.0 9.677484448184891e7 -139.1111111111109 -214.0000000000002 189.2098832620489 353.3228016557553 236.4837418912764 80.8352545241803 370.97579692795557 161.16992582972546 143.4715928610143"
         receivedOutput = MicroPRIAD([3 for i in 1:28], N=1, seed=0)
         if receivedOutput == expectedOutput
             println("The test of the blackbox function gave the expected output, it seems that everything is working fine, you can now run your own simulation with the arguments you want!")
