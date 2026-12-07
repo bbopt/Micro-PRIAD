@@ -1,4 +1,5 @@
 ## Running Time
+Results obtained from Micro-PRIAD v1.0
 
 The running time for each input length of each PG at different value of N is logged in the table below. This data is also illustrated as a plot in the [time_illustration](./Time_Illustration.pdf) file within this directory.
 
@@ -17,6 +18,7 @@ The running time for each input length of each PG at different value of N is log
 
 
 ## Best Objective Function Value Found
+Results obtained from Micro-PRIAD v1.0
 
 Here is the list of the best-known values of the objective function at N=10000 for the three power grid, obtained using a default seed of zero:
 

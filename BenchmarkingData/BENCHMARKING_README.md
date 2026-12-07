@@ -1,6 +1,7 @@
 ## Benchmarking data available
+Results obtained from Micro-PRIAD v1.0
 
-the data available is formated so it is consistant to a solver to another.
+The data available is formated so it is consistant to a solver to another.
 
 Each line of the history file have the same format:
 

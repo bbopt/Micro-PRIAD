@@ -25,8 +25,8 @@ The different arguments that Micro-PRIAD can take as input can also be provided 
 - **`eta`**: A strictly positive integer ($0 < eta \le N$) controlling the number of groups of size `s` evaluated to complete an evaluation (i.e., the number of iterations of the main MC loop).
   - *Default value:* `10`
 
-- **`seed`**: A non-negative integer or `-1` representing the random seed controlling Monte Carlo sampling within the black-box. Changing the seed yields different stochastic realizations, whereas keeping the default (`0`) ensures deterministic reproducibility across runs. Setting `-seed -1` automatically generates a seed from the operating system's entropy source.
-  - *Default value:* `0`
+- **`seed`**: An integer representing the random seed controlling Monte Carlo sampling within the black-box. By default, this parameter has no value, and the blackbox is stochastic. If a seed value is given, the blackbox becomes deterministic, mainly for reproducibility purposes.
+  - *Default value:* `nothing`
 
 ---
 
