@@ -14,7 +14,7 @@ end
 function findallParam(vec)
     arr::Vector{Int64} = []
     for i in 1:length(vec)
-        if (vec[i] ==  "-PG" || vec[i] == "-fidelity"|| vec[i] == "-eta" || vec[i] == "-first_s_to_one" || vec[i] == "-seed" || vec[i] == "-Interrupter" || vec[i] == "-AnyParamForInterrupter" || vec[i] == "-loggingTime" || vec[i] == "-loggingN" || vec[i] == "-loggingPhi" || vec[i] == "-s" || vec[i] == "-availInterrupter" || vec[i] == "-N" || vec[i] == "-single_MC_info_return")
+        if (vec[i] ==  "-PG" || vec[i] == "-fidelity"|| vec[i] == "-eta" || vec[i] == "-first_s_to_one" || vec[i] == "-seed" || vec[i] == "-Interrupter" || vec[i] == "-AnyParamForInterrupter" || vec[i] == "-loggingTime" || vec[i] == "-loggingN" || vec[i] == "-loggingPhi" || vec[i] == "-s" || vec[i] == "-availInterrupter" || vec[i] == "-N" || vec[i] == "-single_MC_info_return" || vec[i] == "-AnyParamForSingle_MC_Info_ReturnFunction")
             push!(arr, i)
         end   
     end
@@ -275,7 +275,7 @@ elseif length(ARGS) > 2
         elseif splitLine[1] == "AnyParamForInterrupter"
             global AnyParamForInterrupter = join(splitLine[2:end], " ")
         elseif splitLine[1] == "AnyParamForSingle_MC_Info_ReturnFunction"
-                    global AnyParamForSingle_MC_Info_ReturnFunction = join(splitLine[2:end], " ")
+            global AnyParamForSingle_MC_Info_ReturnFunction = join(splitLine[2:end], " ")
         elseif splitLine[1] == "PG"
             if parse(Float64, splitLine[2]) % 1 > 10^(-20)
                 @warn "The value of the PG was not integer in the ARGS_FILE, it was rounded"
