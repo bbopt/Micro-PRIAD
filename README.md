@@ -1,7 +1,9 @@
-# Micro-PRIAD v1.0 (August 2026)
+# Micro-PRIAD v1.1 (December 2026)
 Micro-PRIAD is a stochastic blackbox collection of ten problems that implements the intermediate return and allows for sub-sampling of th MC draws within an evaluation. It simulates an electrical grid to evaluate the cost of a given maintenance strategy. The goal is to minimize the cost by finding an optimal feasible strategy.
 
-A minimal documentation of the blackbox is done here, but to have full documentation go see the [technical report](https://www.gerad.ca/fr/papers/G-2026-45) at https://www.gerad.ca/fr/papers/G-2026-45. 
+A minimal documentation of the blackbox is done here, but to have full documentation for Micro-PRIAD v1.0 go see the [technical report](https://www.gerad.ca/fr/papers/G-2026-45) at https://www.gerad.ca/fr/papers/G-2026-45. 
+
+In Micro-PRIAD v1.1, the way random seeds are handeled has changed compared to Micro-PRIAD v1.0. Also, runs are now stochastic when no seed is given.
 
 > [BibTeX reference](./Documentation/G-2026-45.bib)
 ## Download
@@ -96,9 +98,9 @@ For all integer inputs, the bounds are 1 and 9, and for all real inputs, the bou
 The path and name of this file is the last argument given in the command line when calling Micro-PRIAD with option 1 or 2.
 
 ## Micro-PRIAD's Behavior
-The Running time for each input length of each instance at different fidelity is logged in the [BEHAV_README](./Documentation/BEHAV_README.md). A list of the best-known objective function values is also logged in the [BEHAV_README](./Documentation/BEHAV_README.md). 
+The Running time for each input length of each instance at different fidelity for Micro-PRIAD v1.0 is logged in the [BEHAV_README](./Documentation/BEHAV_README.md). A list of the best-known objective function values for Micro-PRIAD v1.0 is also logged in the [BEHAV_README](./Documentation/BEHAV_README.md). 
 
-Some benchmarking data is available in the  [BENCHMARKING_README](./BenchmarkingData/BENCHMARKING_README.md)
+Some benchmarking data for using Micro-PRIAD v1.0 is available in the [BENCHMARKING_README](./BenchmarkingData/BENCHMARKING_README.md)
 
 ----------------------------
 
