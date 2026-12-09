@@ -120,9 +120,6 @@ elseif length(ARGS) == 2
                 elseif splitLine[1] == "AnyParamForSingle_MC_Info_ReturnFunction"
                     global AnyParamForSingle_MC_Info_ReturnFunction = join(splitLine[2:end], " ")
                 elseif splitLine[1] == "PG"
-                    if parse(Float64, splitLine[2]) % 1 > 10^(-20)
-                        @warn "The value of the PG was not integer in the ARGS_FILE, it was rounded"
-                    end
                     global PG = splitLine[2]
                 elseif splitLine[1] == "loggingTime"
                     if splitLine[2] == "1" || splitLine[2] == "0" || splitLine[2] == "true" || splitLine[2] == "false" 
@@ -277,9 +274,6 @@ elseif length(ARGS) > 2
         elseif splitLine[1] == "AnyParamForSingle_MC_Info_ReturnFunction"
             global AnyParamForSingle_MC_Info_ReturnFunction = join(splitLine[2:end], " ")
         elseif splitLine[1] == "PG"
-            if parse(Float64, splitLine[2]) % 1 > 10^(-20)
-                @warn "The value of the PG was not integer in the ARGS_FILE, it was rounded"
-            end
             global PG = splitLine[2]
         elseif splitLine[1] == "loggingTime"
             if splitLine[2] == "1" || splitLine[2] == "0" || splitLine[2] == "true" || splitLine[2] == "false" 
