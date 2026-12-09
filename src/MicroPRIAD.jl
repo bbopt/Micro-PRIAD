@@ -277,7 +277,10 @@ function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Fl
         first_s_to_one = false
     end
     
-    if s == -1 && N == -1 # eta défini
+    if s == -1 && eta == -1 && N == -1 # aucun des trois n'est défini
+        N = 10000
+        s = 1000
+    elseif s == -1 && N == -1 # eta défini
         N = 10000
         s = ceil(10000/eta)
     elseif eta == -1 && s == -1 # N defini
