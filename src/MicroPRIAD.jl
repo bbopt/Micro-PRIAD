@@ -155,7 +155,7 @@ The "MicroPRIAD" function is the heart of the black box, it links the processing
 
 ######################################################## Input ###########################################################
 @Param ϕ: is the blackbox fidelity and is contained from 0 to 1.
-@Param seed: is the black box random seed used for the Monte Carlo samples
+@Param seed: is the black box random seed used for the Monte Carlo samples. Default value is 0. Use -1 for a stochastic run.
 @Param Interrupter: is the function that controls the intermediate return of the function and the constraints, it is initialized to "basicInterrupter" if not specified
 @Param AnyParamForContinueEvalFunction: is a string that can be used to give any parameter to the "Interrupter" function, it is initialized to an empty string if not specified
 @Param PG: argument indicates which instance is used to initialize the network; it can be set either to an instance [s, r, u, t]
@@ -321,6 +321,8 @@ function MicroPRIAD(input::Union{Vector{Float64}, Vector{Int64}, String}; ϕ::Fl
     s = Int64(s)
     
 ###########################################################################################################################
+
+    (seed == -1) && (seed = rand(RandomDevice(), Int64))
 
     # PG=t single transformation station début
     if PG == "t"
