@@ -22,7 +22,7 @@ function isless(in1::Indisponibilite, t::Int)
 end
 
 function picopriad_plages(x::Vector{Vector{Float64}}; nb_tirages::Int=1, seed::Union{Nothing,Int}=nothing)
-    rng = seed === nothing ? Random.GLOBAL_RNG : MersenneTwister(seed)
+    rng = seed === nothing ? MersenneTwister() : MersenneTwister(seed)
  
     # Constantes
     μ = 1.0                                     # Normale réparation
@@ -145,7 +145,7 @@ function picopriad_sims(duree_combos::Vector{Dict{Vector{Int},Float64}}, cout_ma
         fs[fleche] = cout_maintenance_reel[fleche] + cout_reparation[fleche] + cout_MWhi[fleche]
     end
 
-    return mean(fs)
+    return sum(fs)/nb_tirages
 end
 
 function re_sedule_maint(moment_maint::Float64, temps_maint::Vector{Vector{Float64}}, combos_défaillance::Vector{Tuple{Int,Int}}, equipement::Int, mecanisme::Int, plage::Vector{Vector{Vector{Float64}}})
@@ -183,8 +183,8 @@ function singleTransfoStation(x::Vector{Float64}, N::Int, seed::Int, SubSampler:
     (typeof(seed) == Int) && (seed = round(Int, sum([prod(xi) for xi in x])) + seed)
 
     duree_combos, cout_maintenance_reel, cout_reparation, H = picopriad_plages(x; nb_tirages=N, seed=seed)
-    moy_cout_maintenance_reel = mean(cout_maintenance_reel)
-    moy_cout_reparation = mean(cout_reparation)
+    moy_cout_maintenance_reel = sum(cout_maintenance_reel)/N
+    moy_cout_reparation = sum(cout_reparation)/N
     
     Ys = Vector{Vector{Float64}}(undef, N)
     for i in 1:N

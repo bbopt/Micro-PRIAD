@@ -35,12 +35,12 @@ end
 
 
 #=
-The "logNormalGenerator" function take an esperance as input and return a log normal random variable with that esperance and a variance of 0.25
+The "logNormalGenerator" function take an expected_value as input and return a log normal random variable with that expected_value and a variance of 0.25
 =#
-function logNormalGenerator(esperance)
+function logNormalGenerator(expected_value)
     variance = 0.25
-    sigma = sqrt(log(variance/esperance^2 + 1))
-    mu = log(esperance) - sigma^2 / 2
+    sigma = sqrt(log(variance/expected_value^2 + 1))
+    mu = log(expected_value) - sigma^2 / 2
     U1 = rand()
     U2 = rand()
     Z0 = sqrt(-2 * log(U1)) * cos(2 * pi * U2)
