@@ -209,7 +209,7 @@ for 28 inputs : for 15 inputs : for 13 inputs :
     FFC[4]  : C2         : is an analytical a priori constraint that controls the number of hours of planned maintenance over the 40 years
     FFC[5]  : C3         : is a constraint that controls the sum of the failure probability of each type of failure
     FFC[6]  : C4         : is a constraint that controls the failure probability of each type of failure on which the probability is weighted to make sure nothing goes over 10% and that most of them are below 5%
-    FFC[7]  : C5         : is a constraint that controls the failure probability of each type of equipment on which the probability is weighted to make sure nothing goes over 10% and that most of them are below 5%
+    FFC[7]  : C5         : is a constraint that controls the failure probability of each type of equipment on which the probability is weighted to make sure nothing goes over 10% and that most of them are below 5%, unrealistic probability have even bigger weight
     FFC[8]  : C6         : is a constraint that controls the total time of service interruption
     FFC[9]  : C7         : is a constraint that controls the number of houres of unplanned maintenance over 40 years
     FFC[10] : C8         : is a constraint that controls the total number of undelivered energy over 40 years
